@@ -42,16 +42,9 @@ function applySettings(settings) {
   document.documentElement.style.setProperty('--img-radius', radius);
 
   const logoEl = document.getElementById('site-logo');
-  const nameEl = document.getElementById('site-name');
-  if (settings.logoUrl) {
-    logoEl.src = settings.logoUrl;
-    logoEl.style.display = 'block';
-    nameEl.style.display = 'none';
-  } else {
-    logoEl.style.display = 'none';
-    nameEl.textContent = 'Portfolio';
-    nameEl.style.display = 'block';
-  }
+  const logoUrl = settings.logoUrl || '/recreation-logo.png';
+  logoEl.src = logoUrl;
+  logoEl.style.display = 'block';
 }
 
 function renderProjects(projects) {

@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Artist Panel — Portfolio</title>
+  <title>Artist Panel — Recreation Virtual Wellness</title>
   <link rel="stylesheet" href="/css/admin.css" />
 </head>
 <body>
   <div class="admin-layout">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">Artist Panel</div>
+      <div class="sidebar-brand">
+        <a href="/" class="sidebar-logo-link">
+          <img src="/recreation-logo.png" alt="Recreation Virtual Wellness" class="sidebar-logo" />
+        </a>
+      </div>
       <nav class="sidebar-nav">
         <a href="#" class="nav-link active" data-tab="projects">Projects</a>
         <a href="#" class="nav-link" data-tab="settings">Global Settings</a>
@@ -41,12 +45,12 @@
           <section class="settings-section">
             <h3>Logo</h3>
             <div class="logo-upload-area" id="logo-upload-area">
-              <div id="logo-preview-wrap" class="logo-preview-wrap hidden">
-                <img id="logo-preview" src="" alt="Logo" />
+              <div id="logo-preview-wrap" class="logo-preview-wrap">
+                <img id="logo-preview" src="/recreation-logo.png" alt="Logo" />
                 <button class="remove-logo-btn" id="remove-logo-btn">Remove</button>
               </div>
               <label class="upload-zone small-zone" id="logo-zone" for="logo-file-input">
-                <span>Click to upload logo (PNG or SVG)</span>
+                <span>Click to upload new logo (PNG or SVG)</span>
                 <input type="file" id="logo-file-input" accept=".png,.svg,.jpg,.jpeg,.webp" style="display:none;" />
               </label>
             </div>

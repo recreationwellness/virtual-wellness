@@ -27,13 +27,23 @@ body {
 }
 
 .sidebar-brand {
-  padding: 24px 24px 16px;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #111;
+  padding: 16px 20px;
   border-bottom: 1px solid #ececec;
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.sidebar-logo {
+  max-height: 22px;
+  width: auto;
+  display: block;
 }
 
 .sidebar-nav {
