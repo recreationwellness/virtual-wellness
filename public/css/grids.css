@@ -1,0 +1,176 @@
+/* ============================================
+   All 10 Grid Layout Styles
+   ============================================ */
+
+/* 1. Masonry — Pinterest-style */
+.grid-masonry {
+  column-count: 3;
+  column-gap: var(--gap);
+}
+.grid-masonry img {
+  margin-bottom: var(--gap);
+  break-inside: avoid;
+  width: 100%;
+}
+
+/* 2. Bricks — Alternating row widths */
+.grid-bricks {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(6, 1fr);
+}
+.grid-bricks img:nth-child(3n+1),
+.grid-bricks img:nth-child(3n+2),
+.grid-bricks img:nth-child(3n+3) {
+  grid-column: span 2;
+}
+.grid-bricks img:nth-child(6n+4),
+.grid-bricks img:nth-child(6n+5) {
+  grid-column: span 3;
+}
+.grid-bricks img { aspect-ratio: 4/3; }
+
+/* 3. Uniform — Clean 4-column grid */
+.grid-uniform {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+.grid-uniform img { aspect-ratio: 1; }
+
+/* 4. Panorama — Full-width every 4th */
+.grid-panorama {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.grid-panorama img { aspect-ratio: 4/3; }
+.grid-panorama img:nth-child(4n) {
+  grid-column: 1 / -1;
+  aspect-ratio: 21/9;
+}
+
+/* 5. Featured — Hero + supporting */
+.grid-featured {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  grid-auto-rows: 250px;
+}
+.grid-featured img { height: 250px; }
+.grid-featured img:nth-child(5n+1) {
+  grid-column: span 2;
+  grid-row: span 2;
+  height: 100%;
+}
+
+/* 6. Chaos — Wild sizes */
+.grid-chaos {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap);
+  grid-auto-rows: 80px;
+}
+.grid-chaos img { min-height: 160px; }
+.grid-chaos img:nth-child(8n+1) { grid-column: span 4; grid-row: span 2; }
+.grid-chaos img:nth-child(8n+2) { grid-column: span 2; grid-row: span 1; }
+.grid-chaos img:nth-child(8n+3) { grid-column: span 6; grid-row: span 1; }
+.grid-chaos img:nth-child(8n+4) { grid-column: span 2; grid-row: span 2; }
+.grid-chaos img:nth-child(8n+5) { grid-column: span 4; grid-row: span 1; }
+.grid-chaos img:nth-child(8n+6) { grid-column: span 3; grid-row: span 2; }
+.grid-chaos img:nth-child(8n+7) { grid-column: span 5; grid-row: span 1; }
+.grid-chaos img:nth-child(8n+8) { grid-column: span 4; grid-row: span 2; }
+
+/* 7. Diagonal — Staircase cascade */
+.grid-diagonal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 0 var(--gap);
+}
+.grid-diagonal .diagonal-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+.grid-diagonal .diagonal-row img { aspect-ratio: 4/3; }
+.grid-diagonal .diagonal-row:nth-child(4n+1) { margin-left: 0; }
+.grid-diagonal .diagonal-row:nth-child(4n+2) { margin-left: 5%; }
+.grid-diagonal .diagonal-row:nth-child(4n+3) { margin-left: 10%; }
+.grid-diagonal .diagonal-row:nth-child(4n+4) { margin-left: 15%; }
+
+/* 8. Asymmetric — 70/30 alternating pairs */
+.grid-asymmetric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.grid-asymmetric .asym-pair {
+  display: grid;
+  gap: var(--gap);
+}
+.grid-asymmetric .asym-pair.normal { grid-template-columns: 7fr 3fr; }
+.grid-asymmetric .asym-pair.reversed { grid-template-columns: 3fr 7fr; }
+.grid-asymmetric .asym-pair img { aspect-ratio: 4/3; }
+
+/* 9. Spotlight — Every 5th is full-width */
+.grid-spotlight {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.grid-spotlight img { aspect-ratio: 4/3; }
+.grid-spotlight img:nth-child(5n) {
+  grid-column: 1 / -1;
+  aspect-ratio: 16/6;
+}
+
+/* 10. Scattered — Absolute positioned collage */
+.grid-scattered {
+  position: relative;
+  min-height: 900px;
+  overflow: hidden;
+}
+.grid-scattered img {
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 4/3;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.grid-scattered img:hover { z-index: 10; }
+
+.grid-scattered img:nth-child(1)  { top: 2%;  left: 2%;   rotate: -1deg; }
+.grid-scattered img:nth-child(2)  { top: 5%;  left: 30%;  rotate:  2deg; }
+.grid-scattered img:nth-child(3)  { top: 3%;  left: 60%;  rotate: -2deg; }
+.grid-scattered img:nth-child(4)  { top: 30%; left: 10%;  rotate:  1deg; }
+.grid-scattered img:nth-child(5)  { top: 28%; left: 38%;  rotate: -1.5deg; }
+.grid-scattered img:nth-child(6)  { top: 32%; left: 65%;  rotate:  2deg; }
+.grid-scattered img:nth-child(7)  { top: 58%; left: 4%;   rotate: -2deg; }
+.grid-scattered img:nth-child(8)  { top: 55%; left: 33%;  rotate:  1deg; }
+.grid-scattered img:nth-child(9)  { top: 60%; left: 62%;  rotate: -1deg; }
+.grid-scattered img:nth-child(10) { top: 82%; left: 15%;  rotate:  1.5deg; }
+.grid-scattered img:nth-child(11) { top: 80%; left: 42%;  rotate: -1deg; }
+.grid-scattered img:nth-child(12) { top: 85%; left: 68%;  rotate:  2deg; }
+.grid-scattered img:nth-child(13) { top: 15%; left: 18%;  rotate:  1.5deg; }
+.grid-scattered img:nth-child(14) { top: 45%; left: 50%;  rotate: -2deg; }
+.grid-scattered img:nth-child(15) { top: 70%; left: 25%;  rotate:  1deg; }
+.grid-scattered img:nth-child(16) { top: 10%; left: 70%;  rotate: -1.5deg; }
+.grid-scattered img:nth-child(17) { top: 50%; left: 5%;   rotate:  2deg; }
+.grid-scattered img:nth-child(18) { top: 22%; left: 55%;  rotate: -1deg; }
+.grid-scattered img:nth-child(19) { top: 65%; left: 48%;  rotate:  1.5deg; }
+.grid-scattered img:nth-child(20) { top: 40%; left: 78%;  rotate: -2deg; }
+
+@media (max-width: 768px) {
+  .grid-masonry { column-count: 2; }
+  .grid-uniform { grid-template-columns: repeat(2, 1fr); }
+  .grid-chaos { grid-template-columns: repeat(6, 1fr); }
+  .grid-chaos img:nth-child(8n+1),
+  .grid-chaos img:nth-child(8n+3),
+  .grid-chaos img:nth-child(8n+5),
+  .grid-chaos img:nth-child(8n+7) { grid-column: span 3; }
+  .grid-chaos img:nth-child(8n+2),
+  .grid-chaos img:nth-child(8n+4),
+  .grid-chaos img:nth-child(8n+6),
+  .grid-chaos img:nth-child(8n+8) { grid-column: span 3; }
+  .grid-scattered img { width: 42%; }
+}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: art-portfolio
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USER
+        generateValue: false
+      - key: ADMIN_PASS
+        generateValue: false
+      - key: SESSION_SECRET
+        generateValue: true
