@@ -4,5 +4,14 @@
     "cornerRadius": "none",
     "logoUrl": "/recreation-logo.png"
   },
-  "projects": []
+  "projects": [
+    {
+      "id": "proj_1781085948423",
+      "title": "New Project",
+      "extraText": "",
+      "background": "white",
+      "gridStyle": "masonry",
+      "images": []
+    }
+  ]
 }

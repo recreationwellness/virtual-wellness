@@ -16,11 +16,15 @@
       </div>
       <nav class="sidebar-nav">
         <a href="#" class="nav-link active" data-tab="projects">Projects</a>
+        <a href="#" class="nav-link" data-tab="landing">Landing Page</a>
         <a href="#" class="nav-link" data-tab="settings">Global Settings</a>
         <a href="#" class="nav-link logout-link" id="logout-btn">Logout</a>
       </nav>
     </aside>
+
     <main class="admin-main" id="admin-main">
+
+      <!-- Projects Tab -->
       <div id="tab-projects" class="tab-panel active">
         <div class="tab-header">
           <h2>Projects</h2>
@@ -29,6 +33,20 @@
         <div id="projects-list" class="projects-list"></div>
         <div id="project-editor" class="project-editor hidden"></div>
       </div>
+
+      <!-- Landing Page Tab -->
+      <div id="tab-landing" class="tab-panel hidden">
+        <div class="tab-header">
+          <h2>Landing Page</h2>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:0.8rem;color:#888;">Drag rows in the mini-map to reorder</span>
+            <button class="btn-secondary btn-sm" id="toggle-minimap-btn">Hide Map</button>
+          </div>
+        </div>
+        <div id="landing-previews" class="landing-previews"></div>
+      </div>
+
+      <!-- Settings Tab -->
       <div id="tab-settings" class="tab-panel hidden">
         <div class="tab-header">
           <h2>Global Settings</h2>
@@ -57,7 +75,19 @@
           </section>
         </div>
       </div>
+
     </main>
+  </div>
+
+  <!-- Floating Mini-Map Card -->
+  <div id="minimap-card" class="minimap-card hidden">
+    <div class="minimap-header" id="minimap-drag-handle">
+      <span class="minimap-title">Page Map</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="minimap-hint">drag to reorder</span>
+      </div>
+    </div>
+    <div id="minimap-sections" class="minimap-sections"></div>
   </div>
 
   <div id="toast" class="toast">Saved ✓</div>
