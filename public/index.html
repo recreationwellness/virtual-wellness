@@ -11,7 +11,7 @@
   <header>
     <div class="header-left"></div>
     <div class="header-center">
-      <a href="/" class="header-logo-link">
+      <a href="#" class="header-logo-link" id="about-trigger" aria-label="About">
         <img class="logo" id="site-logo" src="/recreation-logo.png" alt="Recreation Virtual Wellness" />
       </a>
     </div>
@@ -19,7 +19,38 @@
       <a href="/login.html" class="prihlasit-btn">Přihlásit se</a>
     </div>
   </header>
+
   <main id="main-content"></main>
+
+  <!-- About Modal -->
+  <div id="about-modal" class="about-overlay" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="about-card" id="about-card">
+      <button class="about-close" id="about-close" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="about-chat">
+        <!-- Avatar column -->
+        <div class="about-avatar-col">
+          <div class="about-avatar-ring">
+            <img id="about-profile-img" class="about-avatar-img" src="" alt="Andrea Vojkovská" />
+            <div class="about-avatar-initials" id="about-avatar-initials">AV</div>
+          </div>
+          <span class="about-avatar-handle">VJ Aka47</span>
+        </div>
+
+        <!-- Chat bubble column -->
+        <div class="about-message-col">
+          <div class="about-bubble">
+            <p id="about-bio-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="/js/main.js"></script>
 </body>
 </html>

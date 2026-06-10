@@ -6,10 +6,7 @@ const FONTS = {
 };
 
 const RADIUS_MAP = {
-  'none': '0px',
-  'small': '6px',
-  'medium': '14px',
-  'large': '28px'
+  'none': '0px', 'small': '6px', 'medium': '14px', 'large': '28px'
 };
 
 async function init() {
@@ -24,8 +21,10 @@ async function init() {
 
   applySettings(data.settings || {});
   renderProjects(data.projects || []);
+  initAboutModal(data.about || {});
 }
 
+/* ---- Settings ---- */
 function applySettings(settings) {
   const font = settings.font || 'Roboto';
   const radius = RADIUS_MAP[settings.cornerRadius] || '0px';
@@ -47,6 +46,7 @@ function applySettings(settings) {
   logoEl.style.display = 'block';
 }
 
+/* ---- Projects ---- */
 function renderProjects(projects) {
   const main = document.getElementById('main-content');
   main.innerHTML = '';
@@ -64,11 +64,9 @@ function renderProjects(projects) {
 
 function buildSection(project) {
   const bg = project.background || 'white';
-  const bgAttr = bg === 'light-grey' ? 'light-grey' : bg;
-
   const section = document.createElement('section');
   section.className = 'project-section';
-  section.setAttribute('data-bg', bgAttr);
+  section.setAttribute('data-bg', bg);
 
   const header = document.createElement('div');
   header.className = 'project-header';
@@ -95,12 +93,8 @@ function buildGrid(project) {
   const style = project.gridStyle || 'masonry';
   const images = project.images || [];
 
-  if (style === 'diagonal') {
-    return buildDiagonalGrid(images);
-  }
-  if (style === 'asymmetric') {
-    return buildAsymmetricGrid(images);
-  }
+  if (style === 'diagonal') return buildDiagonalGrid(images);
+  if (style === 'asymmetric') return buildAsymmetricGrid(images);
 
   const grid = document.createElement('div');
   grid.className = `image-grid grid-${style}`;
@@ -110,10 +104,7 @@ function buildGrid(project) {
     el.src = `/uploads/${img.filename}`;
     el.alt = img.originalName || '';
     el.loading = 'lazy';
-    if (img.width && img.height) {
-      el.width = img.width;
-      el.height = img.height;
-    }
+    if (img.width && img.height) { el.width = img.width; el.height = img.height; }
     addHoverListeners(el);
     grid.appendChild(el);
   });
@@ -124,18 +115,13 @@ function buildGrid(project) {
 function buildDiagonalGrid(images) {
   const wrapper = document.createElement('div');
   wrapper.className = 'image-grid grid-diagonal';
-
   for (let i = 0; i < images.length; i += 4) {
     const row = document.createElement('div');
     row.className = 'diagonal-row';
-    const rowImgs = images.slice(i, i + 4);
-    rowImgs.forEach(img => {
+    images.slice(i, i + 4).forEach(img => {
       const el = document.createElement('img');
-      el.src = `/uploads/${img.filename}`;
-      el.alt = img.originalName || '';
-      el.loading = 'lazy';
-      addHoverListeners(el);
-      row.appendChild(el);
+      el.src = `/uploads/${img.filename}`; el.alt = img.originalName || '';
+      el.loading = 'lazy'; addHoverListeners(el); row.appendChild(el);
     });
     wrapper.appendChild(row);
   }
@@ -145,18 +131,13 @@ function buildDiagonalGrid(images) {
 function buildAsymmetricGrid(images) {
   const wrapper = document.createElement('div');
   wrapper.className = 'image-grid grid-asymmetric';
-
   for (let i = 0; i < images.length; i += 2) {
     const pair = document.createElement('div');
     pair.className = 'asym-pair ' + (Math.floor(i / 2) % 2 === 0 ? 'normal' : 'reversed');
-    const pairImgs = images.slice(i, i + 2);
-    pairImgs.forEach(img => {
+    images.slice(i, i + 2).forEach(img => {
       const el = document.createElement('img');
-      el.src = `/uploads/${img.filename}`;
-      el.alt = img.originalName || '';
-      el.loading = 'lazy';
-      addHoverListeners(el);
-      pair.appendChild(el);
+      el.src = `/uploads/${img.filename}`; el.alt = img.originalName || '';
+      el.loading = 'lazy'; addHoverListeners(el); pair.appendChild(el);
     });
     wrapper.appendChild(pair);
   }
@@ -165,16 +146,68 @@ function buildAsymmetricGrid(images) {
 
 function addHoverListeners(imgEl) {
   imgEl.addEventListener('mouseenter', () => {
-    const section = imgEl.closest('.project-section');
-    if (!section) return;
-    section.querySelector('.project-title')?.classList.add('visible');
-    section.querySelector('.project-glass-card')?.classList.add('visible');
+    const s = imgEl.closest('.project-section');
+    if (!s) return;
+    s.querySelector('.project-title')?.classList.add('visible');
+    s.querySelector('.project-glass-card')?.classList.add('visible');
   });
   imgEl.addEventListener('mouseleave', () => {
-    const section = imgEl.closest('.project-section');
-    if (!section) return;
-    section.querySelector('.project-title')?.classList.remove('visible');
-    section.querySelector('.project-glass-card')?.classList.remove('visible');
+    const s = imgEl.closest('.project-section');
+    if (!s) return;
+    s.querySelector('.project-title')?.classList.remove('visible');
+    s.querySelector('.project-glass-card')?.classList.remove('visible');
+  });
+}
+
+/* ---- About Modal ---- */
+function initAboutModal(about) {
+  const overlay  = document.getElementById('about-modal');
+  const card     = document.getElementById('about-card');
+  const bioEl    = document.getElementById('about-bio-text');
+  const imgEl    = document.getElementById('about-profile-img');
+  const initials = document.getElementById('about-avatar-initials');
+  const trigger  = document.getElementById('about-trigger');
+  const closeBtn = document.getElementById('about-close');
+
+  // populate content
+  bioEl.textContent = about.bioText || '';
+
+  if (about.profilePicUrl) {
+    imgEl.src = about.profilePicUrl;
+    imgEl.classList.add('visible');
+    initials.classList.add('hidden');
+  } else {
+    imgEl.classList.remove('visible');
+    initials.classList.remove('hidden');
+  }
+
+  function openModal() {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    trigger.focus();
+  }
+
+  trigger.addEventListener('click', e => {
+    e.preventDefault();
+    openModal();
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+
+  overlay.addEventListener('click', e => {
+    if (!card.contains(e.target)) closeModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
   });
 }
 

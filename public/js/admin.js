@@ -140,9 +140,11 @@ async function loadData() {
   const res = await fetch('/api/admin/data');
   if (res.status === 401) { window.location.href = '/login.html'; return; }
   state = await res.json();
+  if (!state.about) state.about = { bioText: '', profilePicUrl: '' };
   renderProjectsList();
   renderSettingsPanel();
   renderMinimap();
+  renderAboutTab();
 }
 
 /* =================== Nav =================== */
@@ -743,6 +745,124 @@ function renderMinimap() {
 
     container.appendChild(row);
   });
+}
+
+/* =================== About Tab =================== */
+let aboutTabReady = false;
+
+function renderAboutTab() {
+  const about = state.about || {};
+
+  // Populate profile picture preview
+  const img = document.getElementById('about-pic-img');
+  const initials = document.getElementById('about-pic-initials');
+  if (img && initials) {
+    if (about.profilePicUrl) {
+      img.src = about.profilePicUrl;
+      img.classList.remove('hidden');
+      initials.classList.add('hidden');
+    } else {
+      img.classList.add('hidden');
+      initials.classList.remove('hidden');
+    }
+  }
+
+  // Populate bio textarea
+  const bioInput = document.getElementById('about-bio-input');
+  if (bioInput) bioInput.value = about.bioText || '';
+
+  // Populate live preview
+  updateAboutPreview(about.bioText || '', about.profilePicUrl || '');
+
+  // Set up events only once
+  if (!aboutTabReady) {
+    aboutTabReady = true;
+    setupAboutEvents();
+  }
+}
+
+function updateAboutPreview(bioText, profilePicUrl) {
+  const previewBio = document.getElementById('aap-bio-text');
+  const previewImg = document.getElementById('aap-avatar-img');
+  const previewInitials = document.getElementById('aap-initials');
+  if (previewBio) previewBio.textContent = bioText;
+  if (previewImg && previewInitials) {
+    if (profilePicUrl) {
+      previewImg.src = profilePicUrl;
+      previewImg.classList.remove('hidden');
+      previewInitials.classList.add('hidden');
+    } else {
+      previewImg.classList.add('hidden');
+      previewInitials.classList.remove('hidden');
+    }
+  }
+}
+
+function setupAboutEvents() {
+  // Live preview update on bio text change
+  const bioInput = document.getElementById('about-bio-input');
+  if (bioInput) {
+    bioInput.addEventListener('input', () => {
+      updateAboutPreview(bioInput.value, state.about.profilePicUrl || '');
+    });
+  }
+
+  // Profile pic upload
+  const picInput = document.getElementById('about-pic-input');
+  if (picInput) {
+    picInput.addEventListener('change', async () => {
+      const file = picInput.files[0];
+      if (!file) return;
+      const formData = new FormData();
+      formData.append('profilePic', file);
+      // Also include current bio so it isn't cleared
+      const bioVal = document.getElementById('about-bio-input')?.value || state.about.bioText || '';
+      formData.append('bioText', bioVal);
+      const res = await fetch('/api/admin/about', { method: 'POST', body: formData });
+      const result = await res.json();
+      if (result.about) {
+        state.about = result.about;
+        renderAboutTab();
+      }
+      picInput.value = '';
+      showToast('Profile picture uploaded');
+    });
+  }
+
+  // Remove profile pic
+  const removeBtn = document.getElementById('about-pic-remove');
+  if (removeBtn) {
+    removeBtn.addEventListener('click', async () => {
+      const bioVal = document.getElementById('about-bio-input')?.value || state.about.bioText || '';
+      const res = await fetch('/api/admin/about', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ removeProfilePic: 'true', bioText: bioVal })
+      });
+      const result = await res.json();
+      if (result.about) {
+        state.about = result.about;
+        renderAboutTab();
+      }
+      showToast('Profile picture removed');
+    });
+  }
+
+  // Save bio text
+  const saveBtn = document.getElementById('about-save-btn');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', async () => {
+      const bioText = document.getElementById('about-bio-input')?.value || '';
+      const res = await fetch('/api/admin/about', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bioText })
+      });
+      const result = await res.json();
+      if (result.about) state.about = result.about;
+      showToast('Saved ✓');
+    });
+  }
 }
 
 /* =================== Settings Panel =================== */

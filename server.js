@@ -15,16 +15,24 @@ const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASS = process.env.ADMIN_PASS || 'portfolio2024';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'dev-secret-change-in-prod';
 
+const DEFAULT_BIO = 'RECREATION / VIRTUAL WELLNESS is an evolving postinternet art ecosystem by Andrea Vojkovská (aka VJ Aka47), exploring digital spirituality, emotional infrastructures, wellness aesthetics, ecology, motherhood and collective consciousness through graphic cycles, audiovisual performance, installation and expanded media.';
+
 function loadData() {
   if (!fs.existsSync(DATA_FILE)) {
     const defaults = {
       settings: { font: 'Roboto', cornerRadius: 'none', logoUrl: '' },
+      about: { bioText: DEFAULT_BIO, profilePicUrl: '' },
       projects: []
     };
     fs.writeFileSync(DATA_FILE, JSON.stringify(defaults, null, 2));
     return defaults;
   }
-  return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  if (!data.about) {
+    data.about = { bioText: DEFAULT_BIO, profilePicUrl: '' };
+    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+  }
+  return data;
 }
 
 function saveData(data) {
@@ -97,18 +105,30 @@ app.get('/api/admin/data', requireAuth, (req, res) => {
   res.json(loadData());
 });
 
+/* ---- About ---- */
+app.post('/api/admin/about', requireAuth, upload.single('profilePic'), (req, res) => {
+  const data = loadData();
+  if (!data.about) data.about = { bioText: DEFAULT_BIO, profilePicUrl: '' };
+  if (req.body.bioText !== undefined) data.about.bioText = req.body.bioText;
+  if (req.file) data.about.profilePicUrl = '/uploads/' + req.file.filename;
+  if (req.body.removeProfilePic === 'true') data.about.profilePicUrl = '';
+  saveData(data);
+  res.json({ ok: true, about: data.about });
+});
+
+/* ---- Settings ---- */
 app.post('/api/admin/settings', requireAuth, upload.single('logo'), (req, res) => {
   const data = loadData();
-  const { font, cornerRadius } = req.body;
+  const { font, cornerRadius, logoUrl } = req.body;
   if (font) data.settings.font = font;
   if (cornerRadius) data.settings.cornerRadius = cornerRadius;
-  if (req.file) {
-    data.settings.logoUrl = '/uploads/' + req.file.filename;
-  }
+  if (logoUrl !== undefined) data.settings.logoUrl = logoUrl;
+  if (req.file) data.settings.logoUrl = '/uploads/' + req.file.filename;
   saveData(data);
   res.json({ ok: true, settings: data.settings });
 });
 
+/* ---- Projects ---- */
 app.post('/api/admin/projects', requireAuth, (req, res) => {
   const data = loadData();
   const newProject = {
@@ -169,11 +189,7 @@ app.post('/api/admin/projects/:id/images', requireAuth, upload.array('images', 5
   const added = [];
   (req.files || []).forEach(file => {
     let width = 0, height = 0;
-    try {
-      const dims = sizeOf(file.path);
-      width = dims.width || 0;
-      height = dims.height || 0;
-    } catch (e) {}
+    try { const dims = sizeOf(file.path); width = dims.width || 0; height = dims.height || 0; } catch (e) {}
     const imgEntry = {
       id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2),
       filename: file.filename,

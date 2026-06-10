@@ -17,6 +17,7 @@
       <nav class="sidebar-nav">
         <a href="#" class="nav-link active" data-tab="projects">Projects</a>
         <a href="#" class="nav-link" data-tab="landing">Landing Page</a>
+        <a href="#" class="nav-link" data-tab="about">About</a>
         <a href="#" class="nav-link" data-tab="settings">Global Settings</a>
         <a href="#" class="nav-link logout-link" id="logout-btn">Logout</a>
       </nav>
@@ -44,6 +45,57 @@
           </div>
         </div>
         <div id="landing-previews" class="landing-previews"></div>
+      </div>
+
+      <!-- About Tab -->
+      <div id="tab-about" class="tab-panel hidden">
+        <div class="tab-header">
+          <h2>About</h2>
+        </div>
+        <div class="about-admin-content">
+          <section class="settings-section">
+            <h3>Profile Picture</h3>
+            <div class="about-pic-row">
+              <div class="about-pic-preview" id="about-pic-preview">
+                <img id="about-pic-img" src="" alt="Profile picture" class="hidden" />
+                <div class="about-pic-initials" id="about-pic-initials">AV</div>
+              </div>
+              <div class="about-pic-actions">
+                <label class="btn-secondary btn-sm" style="cursor:pointer;" for="about-pic-input">
+                  Upload photo
+                  <input type="file" id="about-pic-input" accept=".jpg,.jpeg,.png,.webp" style="display:none;" />
+                </label>
+                <button class="remove-logo-btn" id="about-pic-remove">Remove</button>
+              </div>
+            </div>
+          </section>
+          <section class="settings-section">
+            <h3>Bio Text</h3>
+            <textarea class="form-input about-bio-textarea" id="about-bio-input" placeholder="Write about yourself and your work…"></textarea>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" id="about-save-btn">Save Changes</button>
+            </div>
+          </section>
+          <section class="settings-section">
+            <h3>Preview</h3>
+            <div class="about-admin-preview">
+              <div class="aap-chat">
+                <div class="aap-avatar-col">
+                  <div class="aap-avatar-ring" id="aap-avatar-ring">
+                    <img id="aap-avatar-img" class="aap-avatar-img hidden" src="" alt="" />
+                    <span class="aap-initials" id="aap-initials">AV</span>
+                  </div>
+                  <span class="aap-handle">VJ Aka47</span>
+                </div>
+                <div class="aap-bubble-col">
+                  <div class="aap-bubble">
+                    <p id="aap-bio-text"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
 
       <!-- Settings Tab -->
